@@ -1,0 +1,305 @@
+
+/* ==========================================
+   DEEPZERO V5
+========================================== */
+
+#dzPanel[hidden],
+#dzNotification[hidden] {
+    display: none !important;
+}
+
+/* V5 CONTROL PANEL */
+
+#dzPanel {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    background: #050a07f5;
+    border: 1px solid #235238;
+    box-shadow: 0 0 20px #000;
+    font-family: monospace;
+}
+
+#dzPanel button {
+    background: #0a140e;
+    color: #00ff88;
+    border: 1px solid #235238;
+    padding: 10px;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+#dzPanel button:hover,
+#dzPanel button.dz-active {
+    background: #00ff88;
+    color: #000;
+}
+
+.dz-online {
+    color: #00ff88;
+    font-size: 10px;
+}
+
+/* SYSTEM NOTIFICATIONS */
+
+#dzNotification {
+    position: fixed;
+    top: 110px;
+    right: 20px;
+    width: min(330px, calc(100vw - 40px));
+    z-index: 950;
+    background: #070e0a;
+    color: #00ff88;
+    border: 1px solid #00ff88;
+    box-shadow: 0 0 25px #00ff8822;
+    padding: 20px;
+    font-family: monospace;
+    animation: dzSlide .3s ease-out;
+}
+
+.dz-notification-header {
+    font-size: 12px;
+    font-weight: bold;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #235238;
+}
+
+#dzNotificationText {
+    color: #b5c8bd;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 18px 0;
+}
+
+#dzCloseNotification {
+    font-size: 10px;
+    padding: 8px;
+}
+
+@keyframes dzSlide {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* GLITCH TRANSITIONS */
+
+#dzGlitch {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 990;
+    opacity: 0;
+}
+
+#dzGlitch.dz-glitch-active {
+    background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 5px,
+        #00ff8815 6px,
+        #00000022 8px
+    );
+
+    animation: dzGlitchEffect .35s ease-out;
+}
+
+@keyframes dzGlitchEffect {
+    0% {
+        opacity: .65;
+        transform: translateX(-4px);
+    }
+
+    50% {
+        opacity: .25;
+        transform: translateX(3px);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(0);
+    }
+}
+
+/* CAMERA IMPROVEMENTS */
+
+.camera-screen::after,
+.red-video::after,
+#vhsScreen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 30%,
+        #000000bb 100%
+    );
+}
+
+.camera-noise,
+.vhs-static {
+    background-image:
+        repeating-linear-gradient(
+            transparent 0px,
+            transparent 3px,
+            #00000044 4px,
+            #00000044 5px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            #ffffff05 1px,
+            transparent 2px
+        );
+}
+
+.camera-timestamp,
+.red-camera,
+.red-record {
+    text-shadow: 0 0 8px currentColor;
+}
+
+/* EXPLORER PROFILE */
+
+.dz-stats-page {
+    min-height: 85vh;
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 25px 100px;
+    color: #00ff88;
+}
+
+.dz-stats-page > p {
+    color: #718f7c;
+    margin: 20px 0;
+}
+
+.dz-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 35px 0;
+}
+
+.dz-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 30px 10px;
+    background: #0a120d;
+    border: 1px solid #235238;
+}
+
+.dz-stat strong {
+    font-size: clamp(25px, 5vw, 45px);
+    text-shadow: 0 0 15px #00ff8844;
+}
+
+.dz-stat span {
+    font-size: 10px;
+    text-align: center;
+    color: #86a792;
+}
+
+.dz-achievements {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.dz-achievement {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: #0d0d0d;
+    border: 1px solid #252525;
+    color: #666;
+}
+
+.dz-achievement-icon {
+    font-size: 35px;
+}
+
+.dz-achievement h3 {
+    font-size: 14px;
+}
+
+.dz-achievement p {
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 10px 0;
+}
+
+.dz-achievement small {
+    font-size: 10px;
+}
+
+.dz-achievement.dz-earned {
+    background: #09150e;
+    border-color: #00ff8866;
+    color: #00ff88;
+}
+
+.dz-earned .dz-achievement-icon {
+    text-shadow: 0 0 15px #00ff88;
+}
+
+.dz-fiction {
+    text-align: center;
+    font-size: 11px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    #dzPanel {
+        right: 10px;
+        bottom: 10px;
+    }
+
+    .dz-online {
+        display: none;
+    }
+
+    .dz-stat-grid {
+        gap: 6px;
+    }
+
+    .dz-stat {
+        padding: 20px 5px;
+    }
+
+    .dz-stats-page {
+        padding: 25px 15px 100px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #dzGlitch {
+        display: none;
+    }
+
+    #dzNotification {
+        animation: none;
+    }
+}
